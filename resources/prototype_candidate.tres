@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CandidateProfile" format=3 uid="uid://o4rflby8e181"]
+
+[ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="1_ousw2"]
+[ext_resource type="PackedScene" uid="uid://ngqx34nsm54c" path="res://scenes/prototype_candidate.tscn" id="1_rndfx"]
+
+[resource]
+script = ExtResource("1_ousw2")
+name = "Candidate 1"
+scene = ExtResource("1_rndfx")
+star_sign = "Scorpio"
+response = {
+1: "Hello",
+2: "Yes queen",
+3: "No stop i didn't know",
+4: "naurrr omg",
+5: "Wait stop you're so rude",
+6: "No stop please"
+}
+metadata/_custom_type_script = "uid://bul2pdx4pniwo"

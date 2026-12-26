@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dqpihvrocq4tq"]
+
+[node name="Control" type="Control" unique_id=1583411810]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2051858215]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.0
+offset_top = -315.0
+offset_right = 571.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1897006742]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1226078937]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Capricorn"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1219806583]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Aquarius"
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1611307740]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Pisces"
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1788713670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Aries"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1453224777]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2042231839]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Taurus"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1321169841]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Gemini"
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2073731088]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Cancer"
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1470257159]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Leo"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=588708334]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=1824127286]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Virgo"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=728551424]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Libra"
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=319008180]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Scorpion"
+
+[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=2108866729]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sagittarius"

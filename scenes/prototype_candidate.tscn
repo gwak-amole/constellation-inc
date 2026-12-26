@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ngqx34nsm54c"]
+
+[ext_resource type="Texture2D" uid="uid://dltkiksjvyk7k" path="res://icon.svg" id="1_6dn8j"]
+
+[node name="prototype_candidate" type="Node2D" unique_id=153042821]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=936219242]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_6dn8j")

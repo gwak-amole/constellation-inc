@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dbc8vbam02bbw"]
+
+[ext_resource type="Texture2D" uid="uid://dltkiksjvyk7k" path="res://icon.svg" id="1_4aatf"]
+[ext_resource type="Script" uid="uid://2g4o8mq5buxr" path="res://scripts/prototype_interview.gd" id="1_vv6hy"]
+[ext_resource type="Script" uid="uid://85o73jggidpp" path="res://scripts/spawner.gd" id="2_r6vp8"]
+[ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="3_hp7my"]
+[ext_resource type="Resource" uid="uid://o4rflby8e181" path="res://resources/prototype_candidate.tres" id="4_r2he3"]
+
+[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "panel", "panel_timer", "dialogue_choices")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vv6hy")
+spawner = NodePath("Spawner")
+panel = NodePath("Panel")
+panel_timer = NodePath("Panel/Panel_timer")
+dialogue_choices = NodePath("Panel/dialogue_choices")
+
+[node name="Spawner" type="Node" parent="." unique_id=658130767]
+script = ExtResource("2_r6vp8")
+candidates = Array[ExtResource("3_hp7my")]([ExtResource("4_r2he3")])
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=271377628]
+layout_mode = 0
+offset_left = 1083.0
+offset_top = 321.0
+offset_right = 1543.0
+offset_bottom = 609.0
+texture = ExtResource("1_4aatf")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=515847907]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 20.0
+offset_right = 1050.0
+offset_bottom = 47.0
+max_value = 30.0
+step = 10.0
+show_percentage = false
+
+[node name="Panel" type="Panel" parent="." unique_id=1127088263]
+layout_mode = 0
+offset_left = -308.0
+offset_top = 325.0
+offset_right = 91.0
+offset_bottom = 658.0
+
+[node name="dialogue_choices" type="VBoxContainer" parent="Panel" unique_id=667074596]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.5
+offset_top = -136.0
+offset_right = 158.5
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="Button" type="Button" parent="Panel/dialogue_choices" unique_id=1721856430]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "dfasdfjklasdfjlkasdjflkasdjf"
+
+[node name="Button2" type="Button" parent="Panel/dialogue_choices" unique_id=1948295103]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "asdfasdfasdfasdf"
+
+[node name="Button3" type="Button" parent="Panel/dialogue_choices" unique_id=1811158797]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "asdfasdfasdf"
+
+[node name="Button4" type="Button" parent="Panel/dialogue_choices" unique_id=723371902]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "how many peoepeofk"
+
+[node name="Button5" type="Button" parent="Panel/dialogue_choices" unique_id=1180334978]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "how are you"
+
+[node name="Button6" type="Button" parent="Panel/dialogue_choices" unique_id=1143119530]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "how can you do this"
+
+[node name="Panel_timer" type="Timer" parent="Panel" unique_id=1067256156]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="gui_input" from="Panel" to="." method="_on_panel_gui_input"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button6" to="." method="_on_button_6_pressed"]
+[connection signal="timeout" from="Panel/Panel_timer" to="." method="_on_panel_timer_timeout"]
