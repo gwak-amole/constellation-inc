@@ -1,100 +1,131 @@
 [gd_scene format=3 uid="uid://dqpihvrocq4tq"]
 
-[node name="Control" type="Control" unique_id=1583411810]
+[ext_resource type="Script" uid="uid://3soh1tg2g1cb" path="res://scripts/prototype_guess_tablet.gd" id="1_g0ex8"]
+
+[node name="Control" type="Control" unique_id=1583411810 node_paths=PackedStringArray("x_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_g0ex8")
+x_button = NodePath("Button")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2051858215]
+[node name="Panel" type="Panel" parent="." unique_id=1235128439]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -574.0
-offset_top = -315.0
-offset_right = 571.0
-offset_bottom = 330.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2051858215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 100
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1897006742]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1897006742]
 layout_mode = 2
-theme_override_constants/separation = 150
+theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1226078937]
+[node name="cap" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1226078937]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Capricorn"
 
-[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1219806583]
+[node name="aq" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1219806583]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Aquarius"
 
-[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1611307740]
+[node name="pis" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1611307740]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Pisces"
 
-[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1788713670]
+[node name="ari" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1788713670]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Aries"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1453224777]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1453224777]
 layout_mode = 2
-theme_override_constants/separation = 150
+theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2042231839]
+[node name="tau" type="Button" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=2042231839]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Taurus"
 
-[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1321169841]
+[node name="gem" type="Button" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1321169841]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Gemini"
 
-[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2073731088]
+[node name="can" type="Button" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=2073731088]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Cancer"
 
-[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1470257159]
+[node name="leo" type="Button" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1470257159]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Leo"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=588708334]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=588708334]
 layout_mode = 2
-theme_override_constants/separation = 150
+theme_override_constants/separation = 100
 alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=1824127286]
+[node name="vir" type="Button" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=1824127286]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Virgo"
 
-[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=728551424]
+[node name="lib" type="Button" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=728551424]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Libra"
 
-[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=319008180]
+[node name="scor" type="Button" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=319008180]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Scorpion"
+text = "Scorpio"
 
-[node name="Button4" type="Button" parent="VBoxContainer/HBoxContainer3" unique_id=2108866729]
+[node name="sag" type="Button" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=2108866729]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Sagittarius"
+
+[node name="Button" type="Button" parent="." unique_id=1088980618]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -43.0
+offset_bottom = 53.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "x"
+
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/cap" to="." method="_on_star_pressed" binds= ["Capricorn"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/aq" to="." method="_on_star_pressed" binds= ["Aquarius"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/pis" to="." method="_on_star_pressed" binds= ["Pisces"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/ari" to="." method="_on_star_pressed" binds= ["Aries"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer2/tau" to="." method="_on_star_pressed" binds= ["Taurus"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer2/gem" to="." method="_on_star_pressed" binds= ["Gemini"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer2/can" to="." method="_on_star_pressed" binds= ["Cancer"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer2/leo" to="." method="_on_star_pressed" binds= ["Leo"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer3/vir" to="." method="_on_star_pressed" binds= ["Virgo"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer3/lib" to="." method="_on_star_pressed" binds= ["Libra"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer3/scor" to="." method="_on_star_pressed" binds= ["Scorpio"]]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer3/sag" to="." method="_on_star_pressed" binds= ["Sagittarius"]]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

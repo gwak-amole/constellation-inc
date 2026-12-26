@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://85o73jggidpp" path="res://scripts/spawner.gd" id="2_r6vp8"]
 [ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="3_hp7my"]
 [ext_resource type="Resource" uid="uid://o4rflby8e181" path="res://resources/prototype_candidate.tres" id="4_r2he3"]
+[ext_resource type="PackedScene" uid="uid://dqpihvrocq4tq" path="res://scenes/prototype_guess_tablet.tscn" id="6_r2he3"]
 
-[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "panel", "panel_timer", "dialogue_choices")]
+[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "panel", "panel_timer", "dialogue_choices", "tablet_button", "tablet", "minutes_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,12 +19,15 @@ spawner = NodePath("Spawner")
 panel = NodePath("Panel")
 panel_timer = NodePath("Panel/Panel_timer")
 dialogue_choices = NodePath("Panel/dialogue_choices")
+tablet_button = NodePath("tablet")
+tablet = NodePath("CanvasLayer/Prototype Guess Tablet")
+minutes_bar = NodePath("ProgressBar")
 
 [node name="Spawner" type="Node" parent="." unique_id=658130767]
 script = ExtResource("2_r6vp8")
 candidates = Array[ExtResource("3_hp7my")]([ExtResource("4_r2he3")])
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=271377628]
+[node name="tablet" type="TextureRect" parent="." unique_id=271377628]
 layout_mode = 0
 offset_left = 1083.0
 offset_top = 321.0
@@ -32,13 +36,18 @@ offset_bottom = 609.0
 texture = ExtResource("1_4aatf")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=515847907]
-layout_mode = 0
-offset_left = 78.0
-offset_top = 20.0
-offset_right = 1050.0
-offset_bottom = 47.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -486.0
+offset_top = 24.0
+offset_right = 486.0
+offset_bottom = 51.0
+grow_horizontal = 2
 max_value = 30.0
 step = 10.0
+value = 30.0
 show_percentage = false
 
 [node name="Panel" type="Panel" parent="." unique_id=1127088263]
@@ -97,11 +106,24 @@ text = "how can you do this"
 wait_time = 0.2
 one_shot = true
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086785516]
+
+[node name="Prototype Guess Tablet" parent="CanvasLayer" unique_id=1583411810 node_paths=PackedStringArray("parent_window") instance=ExtResource("6_r2he3")]
+z_index = 1
+offset_left = 126.0
+offset_top = 53.0
+offset_right = -112.0
+offset_bottom = -49.0
+parent_window = NodePath("../..")
+
+[node name="Tablet_timer" type="Timer" parent="CanvasLayer/Prototype Guess Tablet" unique_id=1792923091]
+
+[connection signal="gui_input" from="tablet" to="." method="_on_tablet_gui_input"]
 [connection signal="gui_input" from="Panel" to="." method="_on_panel_gui_input"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button2" to="." method="_on_button_2_pressed"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button3" to="." method="_on_button_3_pressed"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button4" to="." method="_on_button_4_pressed"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button5" to="." method="_on_button_5_pressed"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button6" to="." method="_on_button_6_pressed"]
+[connection signal="pressed" from="Panel/dialogue_choices/Button" to="." method="_on_button_pressed" binds= [1]]
+[connection signal="pressed" from="Panel/dialogue_choices/Button2" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="Panel/dialogue_choices/Button3" to="." method="_on_button_pressed" binds= [3]]
+[connection signal="pressed" from="Panel/dialogue_choices/Button4" to="." method="_on_button_pressed" binds= [4]]
+[connection signal="pressed" from="Panel/dialogue_choices/Button5" to="." method="_on_button_pressed" binds= [5]]
+[connection signal="pressed" from="Panel/dialogue_choices/Button6" to="." method="_on_button_pressed" binds= [6]]
 [connection signal="timeout" from="Panel/Panel_timer" to="." method="_on_panel_timer_timeout"]

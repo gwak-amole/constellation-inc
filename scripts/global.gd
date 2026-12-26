@@ -2,6 +2,7 @@ extends Node
 
 var curr_question: String
 var curr_candidate: String
+var curr_star: String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
