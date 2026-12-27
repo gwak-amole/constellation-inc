@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://ngqx34nsm54c"]
 
-[ext_resource type="Texture2D" uid="uid://dltkiksjvyk7k" path="res://icon.svg" id="1_6dn8j"]
+[ext_resource type="Texture2D" uid="uid://dgubl8ru1edb2" path="res://assets/characters/scorpiogirl.png" id="1_6dn8j"]
 
-[node name="prototype_candidate" type="Sprite2D" unique_id=227552813]
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1720571375]
+[node name="TextureRect" type="TextureRect" unique_id=1720571375]
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("1_6dn8j")

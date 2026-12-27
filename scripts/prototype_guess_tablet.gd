@@ -2,7 +2,7 @@ extends Control
 signal closed
 
 @export var parent_window: Control
-@export var x_button: Button
+@export var x_button: TextureButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

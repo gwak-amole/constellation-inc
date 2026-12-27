@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://dbc8vbam02bbw"]
 
-[ext_resource type="Texture2D" uid="uid://dltkiksjvyk7k" path="res://icon.svg" id="1_4aatf"]
 [ext_resource type="Script" uid="uid://2g4o8mq5buxr" path="res://scripts/prototype_interview.gd" id="1_vv6hy"]
+[ext_resource type="Texture2D" uid="uid://b3081po44mkid" path="res://assets/setting/background.png" id="2_auv2s"]
 [ext_resource type="Script" uid="uid://85o73jggidpp" path="res://scripts/spawner.gd" id="2_r6vp8"]
 [ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="3_hp7my"]
 [ext_resource type="Resource" uid="uid://o4rflby8e181" path="res://resources/prototype_candidate.tres" id="4_r2he3"]
 [ext_resource type="PackedScene" uid="uid://dqpihvrocq4tq" path="res://scenes/prototype_guess_tablet.tscn" id="6_r2he3"]
+[ext_resource type="Texture2D" uid="uid://cfam222xr7joj" path="res://assets/setting/table.png" id="7_ttaec"]
+[ext_resource type="Texture2D" uid="uid://3377x5wqgel4" path="res://assets/utilities/clipboard.png" id="7_yvh56"]
+[ext_resource type="Texture2D" uid="uid://pos3f4rk0efc" path="res://assets/utilities/clipboard_big.png" id="8_lkjb3"]
+[ext_resource type="Texture2D" uid="uid://ck45padll6g3q" path="res://assets/utilities/clipboard_highlight.png" id="8_wjt3i"]
+[ext_resource type="Texture2D" uid="uid://6tm6jueevwkj" path="res://assets/utilities/xbutton.png" id="10_7bmub"]
+[ext_resource type="Texture2D" uid="uid://bkr4y58rdatxp" path="res://assets/utilities/tablet.png" id="12_urdyp"]
+[ext_resource type="Texture2D" uid="uid://ddskseq5xaqg2" path="res://assets/utilities/tablet_hover.png" id="13_nu4np"]
 
-[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "panel", "panel_timer", "dialogue_choices", "tablet_button", "tablet", "minutes_bar")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lkjb3"]
+
+[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "clipboard", "panel", "panel_timer", "dialogue_choices", "tablet", "tablet_button", "minutes_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,24 +25,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vv6hy")
 spawner = NodePath("Spawner")
-panel = NodePath("Panel")
-panel_timer = NodePath("Panel/Panel_timer")
-dialogue_choices = NodePath("Panel/dialogue_choices")
-tablet_button = NodePath("tablet")
+clipboard = NodePath("clipboard")
+panel = NodePath("clipboard_big")
+panel_timer = NodePath("clipboard_big/Panel_timer")
+dialogue_choices = NodePath("clipboard_big/dialogue_choices")
 tablet = NodePath("CanvasLayer/Prototype Guess Tablet")
+tablet_button = NodePath("tablet")
 minutes_bar = NodePath("ProgressBar")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=863272686]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_auv2s")
 
 [node name="Spawner" type="Node" parent="." unique_id=658130767]
 script = ExtResource("2_r6vp8")
 candidates = Array[ExtResource("3_hp7my")]([ExtResource("4_r2he3")])
-
-[node name="tablet" type="TextureRect" parent="." unique_id=271377628]
-layout_mode = 0
-offset_left = 1083.0
-offset_top = 321.0
-offset_right = 1543.0
-offset_bottom = 609.0
-texture = ExtResource("1_4aatf")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=515847907]
 layout_mode = 1
@@ -50,14 +58,76 @@ step = 10.0
 value = 30.0
 show_percentage = false
 
-[node name="Panel" type="Panel" parent="." unique_id=1127088263]
-layout_mode = 0
-offset_left = -308.0
-offset_top = 325.0
-offset_right = 91.0
-offset_bottom = 658.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086785516]
 
-[node name="dialogue_choices" type="VBoxContainer" parent="Panel" unique_id=667074596]
+[node name="Prototype Guess Tablet" parent="CanvasLayer" unique_id=1583411810 node_paths=PackedStringArray("parent_window") instance=ExtResource("6_r2he3")]
+z_index = 1
+offset_left = 123.0
+offset_top = 56.0
+offset_right = -115.0
+offset_bottom = -46.0
+parent_window = NodePath("../..")
+
+[node name="Tablet_timer" type="Timer" parent="CanvasLayer/Prototype Guess Tablet" unique_id=1792923091]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=327751018]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 111.0
+offset_right = 334.0
+offset_bottom = 255.0
+
+[node name="table" type="TextureRect" parent="." unique_id=692928564]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -160.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("7_ttaec")
+
+[node name="clipboard" type="TextureButton" parent="." unique_id=93172447]
+z_index = 2
+layout_mode = 0
+offset_left = 48.0
+offset_top = 507.0
+offset_right = 368.0
+offset_bottom = 927.0
+texture_normal = ExtResource("7_yvh56")
+texture_pressed = ExtResource("8_wjt3i")
+texture_hover = ExtResource("8_wjt3i")
+
+[node name="clipboard_big" type="Panel" parent="." unique_id=1127088263]
+z_index = 2
+layout_mode = 0
+offset_left = 45.0
+offset_top = 47.0
+offset_right = 481.0
+offset_bottom = 577.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_lkjb3")
+
+[node name="TextureRect" type="TextureRect" parent="clipboard_big" unique_id=1361452233]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -290.0
+offset_right = 215.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_lkjb3")
+
+[node name="dialogue_choices" type="VBoxContainer" parent="clipboard_big" unique_id=667074596]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -72,58 +142,65 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 
-[node name="Button" type="Button" parent="Panel/dialogue_choices" unique_id=1721856430]
+[node name="Button" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1721856430]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "dfasdfjklasdfjlkasdjflkasdjf"
 
-[node name="Button2" type="Button" parent="Panel/dialogue_choices" unique_id=1948295103]
+[node name="Button2" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1948295103]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "asdfasdfasdfasdf"
 
-[node name="Button3" type="Button" parent="Panel/dialogue_choices" unique_id=1811158797]
+[node name="Button3" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1811158797]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "asdfasdfasdf"
 
-[node name="Button4" type="Button" parent="Panel/dialogue_choices" unique_id=723371902]
+[node name="Button4" type="Button" parent="clipboard_big/dialogue_choices" unique_id=723371902]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "how many peoepeofk"
 
-[node name="Button5" type="Button" parent="Panel/dialogue_choices" unique_id=1180334978]
+[node name="Button5" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1180334978]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "how are you"
 
-[node name="Button6" type="Button" parent="Panel/dialogue_choices" unique_id=1143119530]
+[node name="Button6" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1143119530]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "how can you do this"
 
-[node name="Panel_timer" type="Timer" parent="Panel" unique_id=1067256156]
+[node name="Panel_timer" type="Timer" parent="clipboard_big" unique_id=1067256156]
 wait_time = 0.2
 one_shot = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086785516]
+[node name="xbutton" type="TextureButton" parent="clipboard_big" unique_id=426124479]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 27.0
+offset_right = 415.0
+offset_bottom = 49.0
+texture_normal = ExtResource("10_7bmub")
 
-[node name="Prototype Guess Tablet" parent="CanvasLayer" unique_id=1583411810 node_paths=PackedStringArray("parent_window") instance=ExtResource("6_r2he3")]
-z_index = 1
-offset_left = 126.0
-offset_top = 53.0
-offset_right = -112.0
-offset_bottom = -49.0
-parent_window = NodePath("../..")
+[node name="tablet" type="TextureButton" parent="." unique_id=782380314]
+z_index = 2
+layout_mode = 0
+offset_left = 710.0
+offset_top = 503.0
+offset_right = 1070.0
+offset_bottom = 643.0
+texture_normal = ExtResource("12_urdyp")
+texture_hover = ExtResource("13_nu4np")
 
-[node name="Tablet_timer" type="Timer" parent="CanvasLayer/Prototype Guess Tablet" unique_id=1792923091]
-
-[connection signal="gui_input" from="tablet" to="." method="_on_tablet_gui_input"]
-[connection signal="gui_input" from="Panel" to="." method="_on_panel_gui_input"]
-[connection signal="pressed" from="Panel/dialogue_choices/Button" to="." method="_on_button_pressed" binds= [1]]
-[connection signal="pressed" from="Panel/dialogue_choices/Button2" to="." method="_on_button_pressed" binds= [2]]
-[connection signal="pressed" from="Panel/dialogue_choices/Button3" to="." method="_on_button_pressed" binds= [3]]
-[connection signal="pressed" from="Panel/dialogue_choices/Button4" to="." method="_on_button_pressed" binds= [4]]
-[connection signal="pressed" from="Panel/dialogue_choices/Button5" to="." method="_on_button_pressed" binds= [5]]
-[connection signal="pressed" from="Panel/dialogue_choices/Button6" to="." method="_on_button_pressed" binds= [6]]
-[connection signal="timeout" from="Panel/Panel_timer" to="." method="_on_panel_timer_timeout"]
+[connection signal="pressed" from="clipboard" to="." method="_on_clipboard_pressed"]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button" to="." method="_on_button_pressed" binds= [1]]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button2" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button3" to="." method="_on_button_pressed" binds= [3]]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button4" to="." method="_on_button_pressed" binds= [4]]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button5" to="." method="_on_button_pressed" binds= [5]]
+[connection signal="pressed" from="clipboard_big/dialogue_choices/Button6" to="." method="_on_button_pressed" binds= [6]]
+[connection signal="timeout" from="clipboard_big/Panel_timer" to="." method="_on_panel_timer_timeout"]
+[connection signal="pressed" from="clipboard_big/xbutton" to="." method="_on_xbutton_pressed"]
+[connection signal="pressed" from="tablet" to="." method="_on_tablet_pressed"]
