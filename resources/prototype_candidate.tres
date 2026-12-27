@@ -5,15 +5,15 @@
 
 [resource]
 script = ExtResource("1_ousw2")
-name = "Candidate 1"
+name = "Jessica"
 scene = ExtResource("1_rndfx")
 star_sign = "Scorpio"
 response = {
-1: "Hello",
-2: "Yes queen",
-3: "No stop i didn't know",
-4: "naurrr omg",
-5: "Wait stop you're so rude",
-6: "No stop please"
+1: "I like reading mystery books and working on my 13x13 rubiks cube.",
+2: "Not being able to read a person.",
+3: "Being able to understand a person's psyche and adapt to them.",
+4: "I analyze the situation before I start working. Then I know what to do.",
+5: "A career where I can investigate people and learn about their psyche and make use of it.",
+6: "A quiet place where I have time and space to analyze human problems and help people out."
 }
 metadata/_custom_type_script = "uid://bul2pdx4pniwo"

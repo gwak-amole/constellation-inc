@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvo5wy5b2vbs4"]
+
+[ext_resource type="Texture2D" uid="uid://cmloahbbr08li" path="res://assets/characters/leoman.png" id="1_52b0b"]
+
+[node name="TextureRect" type="TextureRect" unique_id=442685644]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_52b0b")

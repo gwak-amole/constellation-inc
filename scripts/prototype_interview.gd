@@ -12,6 +12,8 @@ signal guess_time
 
 @export var guess_tablet: Control
 
+@export var heart_container: HBoxContainer
+
 @export var minutes_bar: ProgressBar
 
 var dialogue_resource = load("res://dialogue/prototype_dialogue.dialogue")
@@ -22,8 +24,19 @@ var curr_candi
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	tablet.connect("closed", tablet_visibility_toggle)
+	guess_tablet.connect("result",next_person_or_game_over)
 	tablet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.hide()
+	tablet.hide()
+	
+	new_person()
+	
+	for heart in heart_container.get_children():
+		heart.hide()
+	
+func new_person() -> void:
+	if curr_candi:
+		remove_child(curr_candi)
 	curr_candidate = spawner.candidates.pick_random()
 	curr_candi = curr_candidate.scene.instantiate()
 	add_child(curr_candi)
@@ -31,8 +44,7 @@ func _ready() -> void:
 	Global.curr_star = curr_candidate.star_sign
 	curr_candi.show()
 	curr_candi.global_position = Vector2(170,50)
-	tablet.hide()
-	
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -71,3 +83,21 @@ func _on_xbutton_pressed() -> void:
 func _on_tablet_pressed() -> void:
 	tablet.show()
 	tablet_button.hide()
+	
+func next_person_or_game_over(result: bool) -> void:
+	print("this was connected")
+	guess_tablet.hide()
+	tablet_button.show()
+	new_person()
+	if result:
+		Global.correct += 1
+		heart_container.get_child(Global.correct - 1).show()
+	else:
+		# game over
+		pass
+	for heart in heart_container.get_children():
+		heart.hide()
+	if Global.correct == 3:
+		# win
+		pass
+	get_tree().paused = false

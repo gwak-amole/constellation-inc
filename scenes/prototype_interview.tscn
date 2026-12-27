@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://85o73jggidpp" path="res://scripts/spawner.gd" id="2_r6vp8"]
 [ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="3_hp7my"]
 [ext_resource type="Resource" uid="uid://o4rflby8e181" path="res://resources/prototype_candidate.tres" id="4_r2he3"]
+[ext_resource type="Resource" uid="uid://d2qg7o4xub0le" path="res://resources/leoman.tres" id="6_nd3s5"]
 [ext_resource type="PackedScene" uid="uid://drs0grgq2pn2d" path="res://scenes/hint_tablet.tscn" id="6_nu4np"]
 [ext_resource type="PackedScene" uid="uid://dqpihvrocq4tq" path="res://scenes/prototype_guess_tablet.tscn" id="6_r2he3"]
+[ext_resource type="Resource" uid="uid://cnpvfc2cmh3k2" path="res://resources/virgogirl.tres" id="7_fgdxx"]
 [ext_resource type="Texture2D" uid="uid://cfam222xr7joj" path="res://assets/setting/table.png" id="7_ttaec"]
 [ext_resource type="Texture2D" uid="uid://3377x5wqgel4" path="res://assets/utilities/clipboard.png" id="7_yvh56"]
 [ext_resource type="Texture2D" uid="uid://pos3f4rk0efc" path="res://assets/utilities/clipboard_big.png" id="8_lkjb3"]
@@ -14,10 +16,13 @@
 [ext_resource type="Texture2D" uid="uid://6tm6jueevwkj" path="res://assets/utilities/xbutton.png" id="10_7bmub"]
 [ext_resource type="Texture2D" uid="uid://bkr4y58rdatxp" path="res://assets/utilities/tablet.png" id="12_urdyp"]
 [ext_resource type="Texture2D" uid="uid://ddskseq5xaqg2" path="res://assets/utilities/tablet_hover.png" id="13_nu4np"]
+[ext_resource type="Texture2D" uid="uid://baqfnp27qfnls" path="res://assets/setting/heart.png" id="17_k2p3w"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lkjb3"]
 
-[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "clipboard", "panel", "panel_timer", "dialogue_choices", "tablet", "tablet_button", "guess_tablet", "minutes_bar")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0mbb8"]
+
+[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "clipboard", "panel", "panel_timer", "dialogue_choices", "tablet", "tablet_button", "guess_tablet", "heart_container", "minutes_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,6 +38,7 @@ dialogue_choices = NodePath("clipboard_big/dialogue_choices")
 tablet = NodePath("CanvasLayer/hint_tablet")
 tablet_button = NodePath("tablet")
 guess_tablet = NodePath("CanvasLayer/Prototype Guess Tablet")
+heart_container = NodePath("hearts/HBoxContainer")
 minutes_bar = NodePath("ProgressBar")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=863272686]
@@ -43,17 +49,17 @@ texture = ExtResource("2_auv2s")
 
 [node name="Spawner" type="Node" parent="." unique_id=658130767]
 script = ExtResource("2_r6vp8")
-candidates = Array[ExtResource("3_hp7my")]([ExtResource("4_r2he3")])
+candidates = Array[ExtResource("3_hp7my")]([ExtResource("4_r2he3"), ExtResource("6_nd3s5"), ExtResource("7_fgdxx")])
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=515847907]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -486.0
-offset_top = 24.0
-offset_right = 486.0
-offset_bottom = 51.0
+offset_left = -536.0
+offset_top = 32.0
+offset_right = 333.0
+offset_bottom = 59.0
 grow_horizontal = 2
 max_value = 30.0
 step = 10.0
@@ -63,12 +69,14 @@ show_percentage = false
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086785516]
 
 [node name="hint_tablet" parent="CanvasLayer" unique_id=174028008 instance=ExtResource("6_nu4np")]
+visible = false
 offset_left = 123.0
 offset_top = 56.0
 offset_right = -115.0
 offset_bottom = -46.0
 
 [node name="Prototype Guess Tablet" parent="CanvasLayer" unique_id=1583411810 node_paths=PackedStringArray("parent_window") instance=ExtResource("6_r2he3")]
+visible = false
 z_index = 1
 offset_left = 123.0
 offset_top = 56.0
@@ -142,43 +150,52 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -158.5
-offset_top = -136.0
-offset_right = 158.5
-offset_bottom = 136.0
+offset_left = -160.0
+offset_top = -172.0
+offset_right = 158.0
+offset_bottom = 221.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Button" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1721856430]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Do you have any hobbies?"
+autowrap_mode = 3
 
 [node name="Button2" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1948295103]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "asdfasdfasdfasdf"
+theme_override_font_sizes/font_size = 18
+text = "What is your greatest fear?"
+flat = true
+autowrap_mode = 3
 
 [node name="Button3" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1811158797]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "asdfasdfasdf"
+theme_override_font_sizes/font_size = 18
+text = "What makes you feel fulfilled?"
+autowrap_mode = 3
 
 [node name="Button4" type="Button" parent="clipboard_big/dialogue_choices" unique_id=723371902]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "how many peoepeofk"
+theme_override_font_sizes/font_size = 18
+text = "How do you usually approach a difficult task? "
+autowrap_mode = 3
 
 [node name="Button5" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1180334978]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "how are you"
+theme_override_font_sizes/font_size = 18
+text = "What do you hope to achieve in your career?"
+autowrap_mode = 3
 
 [node name="Button6" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1143119530]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "how can you do this"
+theme_override_font_sizes/font_size = 18
+text = "How would you describe your ideal working environment?"
+autowrap_mode = 3
 
 [node name="Panel_timer" type="Timer" parent="clipboard_big" unique_id=1067256156]
 wait_time = 0.2
@@ -201,6 +218,43 @@ offset_right = 1070.0
 offset_bottom = 643.0
 texture_normal = ExtResource("12_urdyp")
 texture_hover = ExtResource("13_nu4np")
+
+[node name="hearts" type="Panel" parent="." unique_id=320834348]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8125
+anchor_top = 0.024691358
+anchor_right = 0.9861111
+anchor_bottom = 0.13117284
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0mbb8")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="hearts" unique_id=863969669]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -32.0
+offset_right = 100.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="hearts/HBoxContainer" unique_id=670153364]
+layout_mode = 2
+texture = ExtResource("17_k2p3w")
+
+[node name="TextureRect2" type="TextureRect" parent="hearts/HBoxContainer" unique_id=2140009202]
+layout_mode = 2
+texture = ExtResource("17_k2p3w")
+
+[node name="TextureRect3" type="TextureRect" parent="hearts/HBoxContainer" unique_id=889026517]
+layout_mode = 2
+texture = ExtResource("17_k2p3w")
 
 [connection signal="pressed" from="clipboard" to="." method="_on_clipboard_pressed"]
 [connection signal="pressed" from="clipboard_big/dialogue_choices/Button" to="." method="_on_button_pressed" binds= [1]]

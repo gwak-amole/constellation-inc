@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CandidateProfile" format=3 uid="uid://d2qg7o4xub0le"]
+
+[ext_resource type="PackedScene" uid="uid://cvo5wy5b2vbs4" path="res://scenes/leoman.tscn" id="1_aieuj"]
+[ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="1_hdm6t"]
+
+[resource]
+script = ExtResource("1_hdm6t")
+name = "Mark"
+scene = ExtResource("1_aieuj")
+star_sign = "Leo"
+response = {
+1: "I like to play sports. I was the captain of my school's varsity baseball team.",
+2: "Being insignificant in a group project.",
+3: "Knowing I made a meaningful impact for a group.",
+4: "I like to take initiative and step into charge and make sure the people around me are being affective in tackling the task.",
+5: "I want to rise in the ranks of a workplace so I can make sure the people are as effective as possible. I want to have a meaningful impact in my workspace and I think this is the best way to do it.",
+6: "An environment where people will listen to me and I can give people some direction. "
+}
+metadata/_custom_type_script = "uid://bul2pdx4pniwo"

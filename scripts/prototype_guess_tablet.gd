@@ -1,5 +1,6 @@
 extends Control
 signal closed
+signal result(result: bool)
 
 @export var parent_window: Control
 @export var x_button: TextureButton
@@ -23,9 +24,9 @@ func _on_button_pressed() -> void:
 
 func _on_star_pressed(sign: String) -> void:
 	if sign == Global.curr_star:
-		print("Correct " + sign + " " + Global.curr_star)
+		result.emit(true)
 	else:
-		print("Incorrect " + sign + " " + Global.curr_star)
+		result.emit(false)
 
 func disable_x():
 	x_button.process_mode = PROCESS_MODE_DISABLED

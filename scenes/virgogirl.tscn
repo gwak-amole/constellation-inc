@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://djjou7tp88dgq"]
+
+[ext_resource type="Texture2D" uid="uid://bf3t4n1yx6ie" path="res://assets/characters/virgogirl.png" id="1_vrf57"]
+
+[node name="TextureRect" type="TextureRect" unique_id=359069164]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_vrf57")

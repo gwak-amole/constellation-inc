@@ -5,12 +5,12 @@ extends Resource
 @export var scene: PackedScene
 @export_enum("Capricorn", "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius") var star_sign: String
 @export var response: Dictionary = {
-	"Question 1": "yes",
-	"Question 2": "no",
-	"Question 3": "I don't wanna",
-	"Question 4": "yes of course girllll",
-	"Question 5": "nawr",
-	"Question 6": "noasdf",
+	1: "yes",
+	2: "no",
+	3: "I don't wanna",
+	4: "yes of course girllll",
+	5: "nawr",
+	6: "noasdf",
 }
 
 

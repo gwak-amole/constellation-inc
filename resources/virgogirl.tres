@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CandidateProfile" format=3 uid="uid://cnpvfc2cmh3k2"]
+
+[ext_resource type="PackedScene" uid="uid://djjou7tp88dgq" path="res://scenes/virgogirl.tscn" id="1_m7xcl"]
+[ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="1_s7llw"]
+
+[resource]
+script = ExtResource("1_s7llw")
+name = "Cindy"
+scene = ExtResource("1_m7xcl")
+star_sign = "Virgo"
+response = {
+1: "I like reading Wikipedia articles about random, specific, and obscure stuff and completely dissecting it.",
+2: "Underperforming in the workplace and not working hard enough.",
+3: "Finishing all my tasks for the day perfectly.",
+4: "I compartmentalize the task into smaller tasks and keep my workflow organized while I tackle the problem.",
+5: "Working in a place where I can be constantly intellectually challenged.",
+6: "An organized desk where I can focus on tackling the problems that come at me."
+}
+metadata/_custom_type_script = "uid://bul2pdx4pniwo"
