@@ -10,15 +10,14 @@ signal guess_time
 @export var tablet: Control
 @export var tablet_button: TextureButton
 
+@export var guess_tablet: Control
+
 @export var minutes_bar: ProgressBar
 
 var dialogue_resource = load("res://dialogue/prototype_dialogue.dialogue")
 
 var curr_candidate
 var curr_candi
-
-var tablet_visible = false
-var tablet_cooldown = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +31,7 @@ func _ready() -> void:
 	Global.curr_star = curr_candidate.star_sign
 	curr_candi.show()
 	curr_candi.global_position = Vector2(170,50)
-
+	tablet.hide()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -50,10 +49,9 @@ func _init_dialogue() -> void:
 	DialogueManager.show_dialogue_balloon(dialogue_resource, "answer")
 	await DialogueManager.dialogue_ended
 	if minutes_bar.value == 0:
-		tablet.process_mode = Node.PROCESS_MODE_ALWAYS
+		guess_tablet.process_mode = Node.PROCESS_MODE_ALWAYS
 		get_tree().paused = true
-		tablet.show()
-		tablet_visible = true
+		guess_tablet.show()
 		guess_time.emit()
 
 func tablet_visibility_toggle() -> void:

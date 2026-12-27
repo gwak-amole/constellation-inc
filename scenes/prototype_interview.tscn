@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://85o73jggidpp" path="res://scripts/spawner.gd" id="2_r6vp8"]
 [ext_resource type="Script" uid="uid://bul2pdx4pniwo" path="res://scripts/CandidateProfile.gd" id="3_hp7my"]
 [ext_resource type="Resource" uid="uid://o4rflby8e181" path="res://resources/prototype_candidate.tres" id="4_r2he3"]
+[ext_resource type="PackedScene" uid="uid://drs0grgq2pn2d" path="res://scenes/hint_tablet.tscn" id="6_nu4np"]
 [ext_resource type="PackedScene" uid="uid://dqpihvrocq4tq" path="res://scenes/prototype_guess_tablet.tscn" id="6_r2he3"]
 [ext_resource type="Texture2D" uid="uid://cfam222xr7joj" path="res://assets/setting/table.png" id="7_ttaec"]
 [ext_resource type="Texture2D" uid="uid://3377x5wqgel4" path="res://assets/utilities/clipboard.png" id="7_yvh56"]
@@ -16,7 +17,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lkjb3"]
 
-[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "clipboard", "panel", "panel_timer", "dialogue_choices", "tablet", "tablet_button", "minutes_bar")]
+[node name="prototype_interview" type="Control" unique_id=1756653746 node_paths=PackedStringArray("spawner", "clipboard", "panel", "panel_timer", "dialogue_choices", "tablet", "tablet_button", "guess_tablet", "minutes_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,8 +30,9 @@ clipboard = NodePath("clipboard")
 panel = NodePath("clipboard_big")
 panel_timer = NodePath("clipboard_big/Panel_timer")
 dialogue_choices = NodePath("clipboard_big/dialogue_choices")
-tablet = NodePath("CanvasLayer/Prototype Guess Tablet")
+tablet = NodePath("CanvasLayer/hint_tablet")
 tablet_button = NodePath("tablet")
+guess_tablet = NodePath("CanvasLayer/Prototype Guess Tablet")
 minutes_bar = NodePath("ProgressBar")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=863272686]
@@ -59,6 +61,12 @@ value = 30.0
 show_percentage = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086785516]
+
+[node name="hint_tablet" parent="CanvasLayer" unique_id=174028008 instance=ExtResource("6_nu4np")]
+offset_left = 123.0
+offset_top = 56.0
+offset_right = -115.0
+offset_bottom = -46.0
 
 [node name="Prototype Guess Tablet" parent="CanvasLayer" unique_id=1583411810 node_paths=PackedStringArray("parent_window") instance=ExtResource("6_r2he3")]
 z_index = 1
@@ -145,7 +153,7 @@ size_flags_horizontal = 0
 [node name="Button" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1721856430]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "dfasdfjklasdfjlkasdjflkasdjf"
+text = "Do you have any hobbies?"
 
 [node name="Button2" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1948295103]
 layout_mode = 2

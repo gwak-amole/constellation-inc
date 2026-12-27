@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://drs0grgq2pn2d"]
+
+[ext_resource type="Texture2D" uid="uid://7y58u761ku5r" path="res://assets/utilities/tablet_big.png" id="1_a8xc7"]
+[ext_resource type="Script" uid="uid://yixndyt0y3t7" path="res://scripts/hint_tablet.gd" id="1_scm3l"]
+[ext_resource type="Texture2D" uid="uid://kx3qbeyi8ahi" path="res://assets/utilities/capricorn.png" id="2_scm3l"]
+[ext_resource type="Texture2D" uid="uid://dgo0l7or2r778" path="res://assets/utilities/capricornhov.png" id="3_pde0f"]
+[ext_resource type="Texture2D" uid="uid://wkmfhh5uiugf" path="res://assets/utilities/aquarius.png" id="4_bqymm"]
+[ext_resource type="Texture2D" uid="uid://dismbh5plgi4b" path="res://assets/utilities/aquariushov.png" id="5_36o3s"]
+[ext_resource type="Texture2D" uid="uid://cvxhjdkk0q1qw" path="res://assets/utilities/pisces.png" id="6_ygq0y"]
+[ext_resource type="Texture2D" uid="uid://dbe7vrlmnegde" path="res://assets/utilities/pisceshov.png" id="7_nplc5"]
+[ext_resource type="Texture2D" uid="uid://buu5h7ihwhn60" path="res://assets/utilities/aries.png" id="8_pahvt"]
+[ext_resource type="Texture2D" uid="uid://c7foldjsp6pdp" path="res://assets/utilities/arieshov.png" id="9_h3bax"]
+[ext_resource type="Texture2D" uid="uid://ul6i3sbhec8f" path="res://assets/utilities/taurus.png" id="10_fca74"]
+[ext_resource type="Texture2D" uid="uid://dhadoq534o8br" path="res://assets/utilities/taurushov.png" id="11_okbar"]
+[ext_resource type="Texture2D" uid="uid://care6oliyitqp" path="res://assets/utilities/gemini.png" id="12_lakkh"]
+[ext_resource type="Texture2D" uid="uid://b8s64eb4fs2p0" path="res://assets/utilities/geminihov.png" id="13_aj4k3"]
+[ext_resource type="Texture2D" uid="uid://m4h3urbd0mje" path="res://assets/utilities/cancer.png" id="14_fl8oa"]
+[ext_resource type="Texture2D" uid="uid://bpsm1k5s4m7dq" path="res://assets/utilities/cancerhov.png" id="15_f6p8l"]
+[ext_resource type="Texture2D" uid="uid://l7e2quusv12a" path="res://assets/utilities/leo.png" id="16_psqni"]
+[ext_resource type="Texture2D" uid="uid://xubxueruxmti" path="res://assets/utilities/leohov.png" id="17_4ny4g"]
+[ext_resource type="Texture2D" uid="uid://caw2l30cfnsrr" path="res://assets/utilities/virgo.png" id="18_gsd64"]
+[ext_resource type="Texture2D" uid="uid://ba1hah7na4yky" path="res://assets/utilities/virgohov.png" id="19_tmyys"]
+[ext_resource type="Texture2D" uid="uid://dporktxo6lddh" path="res://assets/utilities/libra.png" id="20_s8f8m"]
+[ext_resource type="Texture2D" uid="uid://dt6rt6a8wfo8g" path="res://assets/utilities/librahov.png" id="21_h2qcb"]
+[ext_resource type="Texture2D" uid="uid://byfjpluiac2mu" path="res://assets/utilities/scorpio.png" id="22_e22qj"]
+[ext_resource type="Texture2D" uid="uid://b6wqmtt2nafl8" path="res://assets/utilities/scorpiohov.png" id="23_1lau4"]
+[ext_resource type="Texture2D" uid="uid://ciinw5lv4i4ok" path="res://assets/utilities/sagittarius.png" id="24_rnd73"]
+[ext_resource type="Texture2D" uid="uid://6x3uwe834mpl" path="res://assets/utilities/sagittariushov.png" id="25_uakwa"]
+[ext_resource type="Texture2D" uid="uid://6tm6jueevwkj" path="res://assets/utilities/xbutton.png" id="26_m45s6"]
+
+[node name="hint_tablet" type="Control" unique_id=174028008 node_paths=PackedStringArray("text_panel", "image", "vbox", "back_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scm3l")
+text_panel = NodePath("Panel")
+image = NodePath("TextureRect2")
+vbox = NodePath("VBoxContainer")
+back_button = NodePath("Button")
+
+[node name="background" type="TextureRect" parent="." unique_id=1176987892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_a8xc7")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1025354230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=206063916]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="cap" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=71054762]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("2_scm3l")
+texture_hover = ExtResource("3_pde0f")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="aq" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1102235182]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("4_bqymm")
+texture_hover = ExtResource("5_36o3s")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="pisces" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=250967555]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("6_ygq0y")
+texture_hover = ExtResource("7_nplc5")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="aries" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=489079508]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("8_pahvt")
+texture_hover = ExtResource("9_h3bax")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1721828701]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="taurus" type="TextureButton" parent="VBoxContainer/HBoxContainer2" unique_id=1650949839]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("10_fca74")
+texture_hover = ExtResource("11_okbar")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="gemin" type="TextureButton" parent="VBoxContainer/HBoxContainer2" unique_id=1552530290]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("12_lakkh")
+texture_hover = ExtResource("13_aj4k3")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="canc" type="TextureButton" parent="VBoxContainer/HBoxContainer2" unique_id=1571716328]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("14_fl8oa")
+texture_hover = ExtResource("15_f6p8l")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="leo" type="TextureButton" parent="VBoxContainer/HBoxContainer2" unique_id=1848643457]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("16_psqni")
+texture_hover = ExtResource("17_4ny4g")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=574074019]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="virgo" type="TextureButton" parent="VBoxContainer/HBoxContainer3" unique_id=357071115]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("18_gsd64")
+texture_hover = ExtResource("19_tmyys")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="libra" type="TextureButton" parent="VBoxContainer/HBoxContainer3" unique_id=1016256424]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("20_s8f8m")
+texture_hover = ExtResource("21_h2qcb")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="scorop" type="TextureButton" parent="VBoxContainer/HBoxContainer3" unique_id=1321019027]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("22_e22qj")
+texture_hover = ExtResource("23_1lau4")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="sagi" type="TextureButton" parent="VBoxContainer/HBoxContainer3" unique_id=1319789027]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("24_rnd73")
+texture_hover = ExtResource("25_uakwa")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="xbutton" type="TextureButton" parent="." unique_id=2032903066]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("26_m45s6")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=549842778]
+layout_mode = 0
+anchor_left = 0.104166664
+anchor_top = 0.18055555
+anchor_right = 0.4340278
+anchor_bottom = 0.7623457
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=1048222245]
+layout_mode = 0
+anchor_left = 0.5868056
+anchor_top = 0.20833333
+anchor_right = 0.8697917
+anchor_bottom = 0.7021605
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="Panel" unique_id=2140389734]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -138.0
+offset_right = 124.0
+offset_bottom = -77.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Panel" unique_id=352078502]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -82.0
+offset_right = 124.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="." unique_id=1865732252]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7092014
+anchor_top = 0.75771606
+anchor_right = 0.7482639
+anchor_bottom = 0.8055556
+offset_top = -16.0
+offset_bottom = -16.0
+text = "back"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/cap" to="." method="_on_star_pressed" binds= ["Capricorn"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/aq" to="." method="_on_star_pressed" binds= ["Aquarius"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/pisces" to="." method="_on_star_pressed" binds= ["Pisces"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/aries" to="." method="_on_star_pressed" binds= ["Aries"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/taurus" to="." method="_on_star_pressed" binds= ["Taurus"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/gemin" to="." method="_on_star_pressed" binds= ["Gemini"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/canc" to="." method="_on_star_pressed" binds= ["Cancer"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/leo" to="." method="_on_star_pressed" binds= ["Leo"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/virgo" to="." method="_on_star_pressed" binds= ["Virgo"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/libra" to="." method="_on_star_pressed" binds= ["Libra"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/scorop" to="." method="_on_star_pressed" binds= ["Scorpio"]]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/sagi" to="." method="_on_star_pressed" binds= ["Sagittarius"]]
+[connection signal="pressed" from="xbutton" to="." method="_on_xbutton_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_back_pressed"]
