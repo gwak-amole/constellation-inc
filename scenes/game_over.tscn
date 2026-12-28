@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://pjxhoc2jr4wx"]
+
+[ext_resource type="Script" uid="uid://b0wnhif0b4doy" path="res://scripts/game_over.gd" id="1_wqhvx"]
+[ext_resource type="FontFile" uid="uid://dlpsblncyug20" path="res://assets/font/Geist_Pixel/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_xeevv"]
+
+[node name="game_over" type="Control" unique_id=511560489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wqhvx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1370530873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.61960787, 0.27450982, 0.27450982, 1)
+
+[node name="Label" type="Label" parent="." unique_id=296769115]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14887153
+anchor_top = 0.28780866
+anchor_right = 0.85112846
+anchor_bottom = 0.48996913
+offset_top = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 100
+text = "fired"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=55652180]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21657985
+anchor_top = 0.533179
+anchor_right = 0.78342015
+anchor_bottom = 0.61496913
+offset_top = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 32
+text = "return to home screen"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

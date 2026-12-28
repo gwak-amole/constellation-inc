@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bkr4y58rdatxp" path="res://assets/utilities/tablet.png" id="12_urdyp"]
 [ext_resource type="Texture2D" uid="uid://ddskseq5xaqg2" path="res://assets/utilities/tablet_hover.png" id="13_nu4np"]
 [ext_resource type="Texture2D" uid="uid://baqfnp27qfnls" path="res://assets/setting/heart.png" id="17_k2p3w"]
+[ext_resource type="AudioStream" uid="uid://dl7f8s8cod13" path="res://audio/MainGameMusic1.mp3" id="18_0mbb8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lkjb3"]
 
@@ -166,11 +167,10 @@ theme_override_font_sizes/font_size = 18
 text = "Do you have any hobbies?"
 autowrap_mode = 3
 
-[node name="Button2" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1948295103]
+[node name="Button2" type="Button" parent="clipboard_big/dialogue_choices" unique_id=838322401]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "What is your greatest fear?"
-flat = true
 autowrap_mode = 3
 
 [node name="Button3" type="Button" parent="clipboard_big/dialogue_choices" unique_id=1811158797]
@@ -245,6 +245,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="hearts/HBoxContainer" unique_id=670153364]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("17_k2p3w")
 
@@ -255,6 +256,9 @@ texture = ExtResource("17_k2p3w")
 [node name="TextureRect3" type="TextureRect" parent="hearts/HBoxContainer" unique_id=889026517]
 layout_mode = 2
 texture = ExtResource("17_k2p3w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1141030987]
+stream = ExtResource("18_0mbb8")
 
 [connection signal="pressed" from="clipboard" to="." method="_on_clipboard_pressed"]
 [connection signal="pressed" from="clipboard_big/dialogue_choices/Button" to="." method="_on_button_pressed" binds= [1]]

@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://b7fv5lj5dsvpa"]
+
+[ext_resource type="Script" uid="uid://curnfgp8tbxs6" path="res://scripts/tutorial.gd" id="1_8ho6b"]
+[ext_resource type="Texture2D" uid="uid://b0vhrgiihtvto" path="res://assets/setting/tutorial_1.png" id="2_ph3nu"]
+[ext_resource type="Texture2D" uid="uid://d4jkhfmsft8yr" path="res://assets/setting/tutorial_2.png" id="3_ph3nu"]
+[ext_resource type="Texture2D" uid="uid://b8nb2mlm6atkq" path="res://assets/setting/tutorial_3.png" id="4_4kmhl"]
+[ext_resource type="Texture2D" uid="uid://vjqqja25fjxq" path="res://assets/setting/tutorial_4.png" id="5_6yjpi"]
+[ext_resource type="Texture2D" uid="uid://fjeod3vuudox" path="res://assets/setting/tutorial_6.png" id="6_6yjpi"]
+[ext_resource type="Texture2D" uid="uid://by7lbmwsums65" path="res://assets/setting/tutorial_5.png" id="6_gbqnl"]
+[ext_resource type="Texture2D" uid="uid://bbreyhc8y76nf" path="res://assets/setting/tutorial_8.png" id="7_gbqnl"]
+[ext_resource type="Texture2D" uid="uid://dv46lv4nkyua0" path="res://assets/setting/tutorial_9.png" id="8_ckvwl"]
+[ext_resource type="Texture2D" uid="uid://cxuayboi7iem3" path="res://assets/setting/tutorial_7.png" id="8_g2equ"]
+[ext_resource type="Texture2D" uid="uid://d25ky12occytb" path="res://assets/setting/tutorial_10.png" id="9_nlqja"]
+[ext_resource type="AudioStream" uid="uid://df55qk8ny4ti0" path="res://audio/TutorialCorporateMusic.mp3" id="12_tbcdj"]
+
+[sub_resource type="Animation" id="Animation_4kmhl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_cq4me"]
+resource_name = "step_1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ph3nu")]
+}
+
+[sub_resource type="Animation" id="Animation_6yjpi"]
+resource_name = "step_10"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_6yjpi")]
+}
+
+[sub_resource type="Animation" id="Animation_gbqnl"]
+resource_name = "step_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_ph3nu")]
+}
+
+[sub_resource type="Animation" id="Animation_ckvwl"]
+resource_name = "step_3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_gbqnl")]
+}
+
+[sub_resource type="Animation" id="Animation_nlqja"]
+resource_name = "step_4"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_4kmhl")]
+}
+
+[sub_resource type="Animation" id="Animation_0epgs"]
+resource_name = "step_5"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_6yjpi")]
+}
+
+[sub_resource type="Animation" id="Animation_g2equ"]
+resource_name = "step_6"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_g2equ")]
+}
+
+[sub_resource type="Animation" id="Animation_tbcdj"]
+resource_name = "step_7"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_gbqnl")]
+}
+
+[sub_resource type="Animation" id="Animation_ej4tf"]
+resource_name = "step_8"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_ckvwl")]
+}
+
+[sub_resource type="Animation" id="Animation_0hilk"]
+resource_name = "step_9"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_nlqja")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wr8iv"]
+_data = {
+&"RESET": SubResource("Animation_4kmhl"),
+&"step_1": SubResource("Animation_cq4me"),
+&"step_10": SubResource("Animation_6yjpi"),
+&"step_2": SubResource("Animation_gbqnl"),
+&"step_3": SubResource("Animation_ckvwl"),
+&"step_4": SubResource("Animation_nlqja"),
+&"step_5": SubResource("Animation_0epgs"),
+&"step_6": SubResource("Animation_g2equ"),
+&"step_7": SubResource("Animation_tbcdj"),
+&"step_8": SubResource("Animation_ej4tf"),
+&"step_9": SubResource("Animation_0hilk")
+}
+
+[node name="tutorial" type="Control" unique_id=27651062 node_paths=PackedStringArray("anim")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ho6b")
+anim = NodePath("AnimationPlayer")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1947811896]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1892540131]
+libraries/ = SubResource("AnimationLibrary_wr8iv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=180818915]
+stream = ExtResource("12_tbcdj")

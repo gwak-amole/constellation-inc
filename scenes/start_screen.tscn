@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bbexixhl8e3p4"]
+
+[ext_resource type="Script" uid="uid://ddlyansectmqh" path="res://scripts/start_screen.gd" id="1_o7i0r"]
+[ext_resource type="FontFile" uid="uid://dlpsblncyug20" path="res://assets/font/Geist_Pixel/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_tx5wa"]
+[ext_resource type="Texture2D" uid="uid://ch1vn8m7dcv7i" path="res://assets/screens/start_screen_bg.png" id="2_he1sj"]
+[ext_resource type="AudioStream" uid="uid://hlvpg1bjy1ra" path="res://audio/Mainmenu.mp3" id="4_r2jwc"]
+
+[node name="start_screen" type="Control" unique_id=1711244888]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o7i0r")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=892384085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_he1sj")
+
+[node name="Label" type="Label" parent="." unique_id=1742065729]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14887153
+anchor_top = 0.28780866
+anchor_right = 0.85112846
+anchor_bottom = 0.48996913
+offset_top = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_tx5wa")
+theme_override_font_sizes/font_size = 100
+text = "constellation inc"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1765897724]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21657985
+anchor_top = 0.533179
+anchor_right = 0.78342015
+anchor_bottom = 0.61496913
+offset_top = 3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_tx5wa")
+theme_override_font_sizes/font_size = 32
+text = "play"
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1242483219]
+stream = ExtResource("4_r2jwc")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

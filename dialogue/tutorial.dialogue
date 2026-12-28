@@ -1,0 +1,23 @@
+~ start
+do Global.tutorial_next(1)
+???: Welcome to a Constellation Inc video.
+do Global.tutorial_next(2)
+???: Thank you for joining us today.
+do Global.tutorial_next(3)
+Kelly: I'm Kelly, the new head of HR.
+do Global.tutorial_next(4)
+Kelly: Starting today, we will be making employers, like you, factor in people's star signs for employment. Yes, that's right. Astrology is a HUGE deal for our harmony in our workplace culture.
+Kelly: BUT...the government doesn't want us ACTUALLY doing factoring star signs into employment...
+do Global.tutorial_next(5)
+Kelly: So your job starting from today is to accurately label potential candidates' star signs based on questions you ask them so that we can CONNECT THE DOTS on who will be a good institutional fit.
+do Global.tutorial_next(6)
+Kelly: You are to use your clipboard to ask questions that reveal the candidate's star signs.
+do Global.tutorial_next(7)
+Kelly: Use your tablet to get hints on what characteristics match which zodiac signs.
+do Global.tutorial_next(8)
+Kelly: You'll only have 30 minutes for each interview, and each question takes 10 minutes to answer...so do the math.
+do Global.tutorial_next(9)
+Kelly: And you'll have to accurately label 3 candidates to keep your job. If you incorrectly label one...you're fired.
+do Global.tutorial_next(10)
+Kelly: Well, that was a bit lengthy, wasn't it? Good luck!
+=> END
