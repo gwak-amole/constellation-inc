@@ -12,7 +12,7 @@ var hints = {
 	"Taurus": "Perservering, Stubborn, Dependable",
 	"Gemini": "Talkative, Flexible/Adaptable, Expressive",
 	"Cancer": "Nurturing, Sensitive, Protective",
-	"Leo": "Ruler, Authoratative, Caring",
+	"Leo": "Ruler, Authoritative, Caring",
 	"Virgo": "Analytical, Reserved, Observant",
 	"Libra": "Fair, Diplomatic, Indecisive",
 	"Scorpio": "Perceptive, Resourceful, Possessive",

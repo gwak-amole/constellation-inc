@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3l3y263ohoxa" path="res://scripts/victory.gd" id="1_faxov"]
 [ext_resource type="FontFile" uid="uid://dlpsblncyug20" path="res://assets/font/Geist_Pixel/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_le47n"]
+[ext_resource type="AudioStream" uid="uid://bqvtx0vbchyuf" path="res://audio/810753__mokasza__level-up-01.mp3" id="3_hl81x"]
 
 [node name="victory" type="Control" unique_id=1273514084]
 layout_mode = 3
@@ -51,5 +52,8 @@ theme_override_fonts/font = ExtResource("1_le47n")
 theme_override_font_sizes/font_size = 32
 text = "return to home screen"
 metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1250819183]
+stream = ExtResource("3_hl81x")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
