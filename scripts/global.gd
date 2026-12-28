@@ -3,6 +3,8 @@ extends Node
 signal tutorial_cont(number:int)
 signal tutorial_done
 
+var first_time = false
+
 var curr_question: String
 var curr_candidate: String
 var curr_star: String
@@ -26,5 +28,4 @@ func tutorial_start():
 	DialogueManager.show_dialogue_balloon(resource, "start")
 	await DialogueManager.dialogue_ended
 	tutorial_next(1)
-	await get_tree().create_timer(1.0).timeout
 	tutorial_done.emit()

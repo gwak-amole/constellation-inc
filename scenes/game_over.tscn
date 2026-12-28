@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0wnhif0b4doy" path="res://scripts/game_over.gd" id="1_wqhvx"]
 [ext_resource type="FontFile" uid="uid://dlpsblncyug20" path="res://assets/font/Geist_Pixel/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_xeevv"]
+[ext_resource type="AudioStream" uid="uid://clgb4vfrov5ne" path="res://audio/76376__deleted_user_877451__game_over.wav" id="3_tbwuq"]
 
 [node name="game_over" type="Control" unique_id=511560489]
 layout_mode = 3
@@ -51,5 +52,8 @@ theme_override_fonts/font = ExtResource("1_xeevv")
 theme_override_font_sizes/font_size = 32
 text = "return to home screen"
 metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1393251626]
+stream = ExtResource("3_tbwuq")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

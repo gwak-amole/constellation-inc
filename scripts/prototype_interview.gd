@@ -25,6 +25,8 @@ var candidates: Array[CandidateProfile]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.correct = 0
+	Global.first_time = false
 	$AudioStreamPlayer.play()
 	candidates = spawner.candidates
 	tablet.connect("closed", tablet_visibility_toggle)
@@ -97,6 +99,7 @@ func _on_tablet_pressed() -> void:
 func next_person_or_game_over(result: bool) -> void:
 	guess_tablet.hide()
 	tablet_button.show()
+	get_tree().paused = false
 	if result:
 		print("so global correct is up now")
 		Global.correct += 1
@@ -110,4 +113,3 @@ func next_person_or_game_over(result: bool) -> void:
 	else:
 		new_person()
 		reset_time()
-	get_tree().paused = false

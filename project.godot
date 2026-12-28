@@ -35,9 +35,17 @@ Nathan: For more information see the online documentation.
 => END"
 runtime/balloon_path="res://dialogue/balloon.tscn"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://dlpsblncyug20"
 
 [internationalization]
 
